@@ -1,0 +1,86 @@
+<resources>
+    <string name="app_name">Jignesh Bhatt</string>
+    <string name="brand_initials">JB</string>
+    <string name="brand_name">Jignesh Bhatt</string>
+    <string name="brand_subtitle">Technology Transformation Leader</string>
+    <string name="footer_tagline">Transforming Complex Business Ambitions into Measurable Enterprise Outcomes.</string>
+
+    <!-- Navigation -->
+    <string name="nav_testimonials">Testimonials</string>
+    <string name="nav_career">Career</string>
+    <string name="nav_expertise">Impact</string>
+    <string name="nav_connect">Connect</string>
+
+    <!-- Testimonials Hero -->
+    <string name="testimonials_eyebrow">Executive Endorsements</string>
+    <string name="testimonials_title">Testimonials &amp; Colleague Perspectives</string>
+    <string name="testimonials_subtitle">Reflections from engineering directors, product leaders, delivery peers, and cross-functional stakeholders across GE HealthCare, Infibeam Avenues, and global enterprise engagements.</string>
+
+    <!-- Filters -->
+    <string name="filter_all">All Endorsements (8)</string>
+    <string name="filter_engineering">Engineering &amp; Delivery</string>
+    <string name="filter_product">Product &amp; Strategy</string>
+    <string name="filter_leadership">Leadership &amp; Academic</string>
+
+    <!-- Award Caption -->
+    <string name="award_title">Award of Excellence</string>
+    <string name="award_subtitle">Inspire 2024 · Leadership &amp; Delivery Recognition</string>
+    <string name="award_year">2024</string>
+    <string name="award_content_description">Jignesh Bhatt receiving the Inspire 2024 Award of Excellence</string>
+
+    <!-- CTA Strip -->
+    <string name="cta_title">Ready to Discuss Your Next Transformation Program?</string>
+    <string name="cta_subtitle">Connect directly for senior delivery leadership, advisory, or speaking engagements.</string>
+    <string name="cta_explore_career">Explore Career Timeline</string>
+    <string name="cta_connect_with_me">Connect With Me</string>
+
+    <!-- Executive Profile Modal -->
+    <string name="dossier_eyebrow">Executive Dossier</string>
+    <string name="dossier_title">Jignesh Bhatt — Executive Profile</string>
+    <string name="dossier_target_roles">Target Roles: Program Director · Senior Director · Head of Delivery · Transformation Director · PMO Leader.</string>
+    <string name="dossier_highlights_title">Core Highlights</string>
+    <string name="dossier_contact_line">jigneshbhatt2015@gmail.com · +91 9987548641 · Mumbai, India</string>
+    <string name="action_visit_website">Visit jigneshbhatt.in</string>
+    <string name="action_open_linkedin">Open LinkedIn Profile</string>
+    <string name="action_executive_profile">Executive Profile</string>
+    <string name="action_connect">Connect</string>
+    <string name="action_back_to_top">Top</string>
+    <string name="action_close_profile">Close executive profile</string>
+    <string name="action_toggle_theme">Toggle light and dark theme</string>
+    <string name="action_copy_email">Copy email address</string>
+    <string name="action_call">Call</string>
+    <string name="action_email">Email</string>
+    <string name="action_share">Share quote</string>
+    <string name="action_clear_search">Clear search</string>
+
+    <!-- Footer Links -->
+    <string name="link_website_label">jigneshbhatt.in</string>
+    <string name="link_linkedin_label">LinkedIn</string>
+    <string name="link_inquiry_label">Executive Inquiry</string>
+    <string name="url_website">https://jigneshbhatt.in/</string>
+    <string name="url_linkedin">https://www.linkedin.com/in/bhattjignesh/</string>
+    <string name="contact_email">jigneshbhatt2015@gmail.com</string>
+    <string name="contact_phone">+919987548641</string>
+    <string name="contact_phone_display">+91 9987548641</string>
+    <string name="contact_location">Mumbai, India</string>
+
+    <!-- Career & Expertise Companion Screens -->
+    <string name="career_eyebrow">Executive Biography</string>
+    <string name="career_title">Career Timeline &amp; Global Delivery</string>
+    <string name="career_subtitle">15+ years leading $100M+ enterprise transformation programs and $50M+ SaaS portfolios across APAC, ANZ, Middle East, and USCAN.</string>
+    <string name="expertise_eyebrow">Capabilities &amp; Credentials</string>
+    <string name="expertise_title">Expertise &amp; Measurable Impact</string>
+    <string name="expertise_subtitle">Combining disciplined program governance with cloud-native engineering, GenAI readiness, and commercial execution.</string>
+    <string name="connect_eyebrow">Executive Inquiry</string>
+    <string name="connect_title">Insights &amp; Direct Connect</string>
+    <string name="connect_subtitle">Reach out directly for Program Director, Senior Director, Head of Delivery, advisory, or speaking engagements.</string>
+    <string name="empty_search_title">No endorsements match your filter</string>
+    <string name="empty_search_subtitle">Try another keyword or reset to view all 8 verified endorsements.</string>
+    <string name="email_copied">Email address copied to clipboard</string>
+    <string name="inquiry_ready">Opening email client with your inquiry</string>
+    <string name="inquiry_name_label">Your Name</string>
+    <string name="inquiry_org_label">Organization &amp; Role</string>
+    <string name="inquiry_topic_label">Inquiry Topic</string>
+    <string name="inquiry_message_label">Message</string>
+    <string name="inquiry_submit">Send Executive Inquiry</string>
+</resources>

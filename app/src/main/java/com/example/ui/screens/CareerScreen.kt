@@ -52,6 +52,10 @@ import kotlinx.coroutines.launch
 @Composable
 fun CareerScreen(
     onOpenProfile: () -> Unit,
+    onNavigateHome: () -> Unit,
+    onNavigateToCareer: () -> Unit,
+    onNavigateToExpertise: () -> Unit,
+    onNavigateToTestimonials: () -> Unit,
     onNavigateToConnect: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -218,6 +222,10 @@ fun CareerScreen(
             // Bottom Footer
             item(key = "career_footer") {
                 ExecutiveFooter(
+                    onNavigateHome = onNavigateHome,
+                    onNavigateCareer = onNavigateToCareer,
+                    onNavigateExpertise = onNavigateToExpertise,
+                    onNavigateTestimonials = onNavigateToTestimonials,
                     onOpenInquiry = onNavigateToConnect,
                     onBackToTop = {
                         coroutineScope.launch { listState.animateScrollToItem(0) }

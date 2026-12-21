@@ -64,6 +64,11 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ConnectScreen(
+    onNavigateHome: () -> Unit,
+    onNavigateToCareer: () -> Unit,
+    onNavigateToExpertise: () -> Unit,
+    onNavigateToTestimonials: () -> Unit,
+    onNavigateToConnect: () -> Unit,
     onShowSnackbar: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -340,9 +345,11 @@ fun ConnectScreen(
 
             item(key = "connect_footer") {
                 ExecutiveFooter(
-                    onOpenInquiry = {
-                        coroutineScope.launch { listState.animateScrollToItem(2) }
-                    },
+                    onNavigateHome = onNavigateHome,
+                    onNavigateCareer = onNavigateToCareer,
+                    onNavigateExpertise = onNavigateToExpertise,
+                    onNavigateTestimonials = onNavigateToTestimonials,
+                    onOpenInquiry = onNavigateToConnect,
                     onBackToTop = {
                         coroutineScope.launch { listState.animateScrollToItem(0) }
                     }

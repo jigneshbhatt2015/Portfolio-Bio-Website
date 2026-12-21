@@ -86,7 +86,10 @@ fun TestimonialsScreen(
     onResetFilters: () -> Unit,
     onToggleSaveTestimonial: (String) -> Unit,
     onOpenTestimonialDetail: (Testimonial) -> Unit,
+    onNavigateHome: () -> Unit,
     onNavigateToCareer: () -> Unit,
+    onNavigateToExpertise: () -> Unit,
+    onNavigateToTestimonials: () -> Unit,
     onNavigateToConnect: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -294,6 +297,10 @@ fun TestimonialsScreen(
             // Executive Footer
             item(key = "footer") {
                 ExecutiveFooter(
+                    onNavigateHome = onNavigateHome,
+                    onNavigateCareer = onNavigateToCareer,
+                    onNavigateExpertise = onNavigateToExpertise,
+                    onNavigateTestimonials = onNavigateToTestimonials,
                     onOpenInquiry = onNavigateToConnect,
                     onBackToTop = {
                         coroutineScope.launch {

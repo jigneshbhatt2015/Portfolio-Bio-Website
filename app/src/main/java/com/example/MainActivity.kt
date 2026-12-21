@@ -19,10 +19,12 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FormatQuote
+import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.MailOutline
 import androidx.compose.material.icons.outlined.Timeline
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material.icons.rounded.FormatQuote
+import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Mail
 import androidx.compose.material.icons.rounded.Timeline
 import androidx.compose.material.icons.rounded.WorkspacePremium
@@ -67,52 +69,53 @@ import com.example.ui.components.TestimonialDetailDialog
 import com.example.ui.screens.CareerScreen
 import com.example.ui.screens.ConnectScreen
 import com.example.ui.screens.ExpertiseScreen
+import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.TestimonialsScreen
 import com.example.ui.theme.ExecutivePortfolioTheme
 import kotlinx.coroutines.launch
 
-sealed class ExecutiveDestination(
+enum class ExecutiveDestination(
     val route: String,
     val labelRes: Int,
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector,
     val testTag: String
 ) {
-    data object Testimonials : ExecutiveDestination(
-        route = "testimonials",
-        labelRes = R.string.nav_testimonials,
-        selectedIcon = Icons.Rounded.FormatQuote,
-        unselectedIcon = Icons.Outlined.FormatQuote,
-        testTag = "nav_testimonials"
-    )
-
-    data object Career : ExecutiveDestination(
+    Home(
+        route = "home",
+        labelRes = R.string.nav_home,
+        selectedIcon = Icons.Rounded.Home,
+        unselectedIcon = Icons.Outlined.Home,
+        testTag = "nav_home"
+    ),
+    Career(
         route = "career",
         labelRes = R.string.nav_career,
         selectedIcon = Icons.Rounded.Timeline,
         unselectedIcon = Icons.Outlined.Timeline,
         testTag = "nav_career"
-    )
-
-    data object Expertise : ExecutiveDestination(
+    ),
+    Expertise(
         route = "expertise",
         labelRes = R.string.nav_expertise,
         selectedIcon = Icons.Rounded.WorkspacePremium,
         unselectedIcon = Icons.Outlined.WorkspacePremium,
         testTag = "nav_expertise"
-    )
-
-    data object Connect : ExecutiveDestination(
+    ),
+    Testimonials(
+        route = "testimonials",
+        labelRes = R.string.nav_testimonials,
+        selectedIcon = Icons.Rounded.FormatQuote,
+        unselectedIcon = Icons.Outlined.FormatQuote,
+        testTag = "nav_testimonials"
+    ),
+    Connect(
         route = "connect",
         labelRes = R.string.nav_connect,
         selectedIcon = Icons.Rounded.Mail,
         unselectedIcon = Icons.Outlined.MailOutline,
         testTag = "nav_connect"
     )
-
-    companion object {
-        val all = listOf(Testimonials, Career, Expertise, Connect)
-    }
 }
 
 class MainActivity : ComponentActivity() {
@@ -154,7 +157,7 @@ private fun ExecutiveAppScaffold(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = backStackEntry?.destination?.route ?: ExecutiveDestination.Testimonials.route
+    val currentRoute = backStackEntry?.destination?.route ?: ExecutiveDestination.Home.route
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
 
@@ -190,7 +193,7 @@ private fun ExecutiveAppScaffold(
                     isDarkTheme = uiState.isDarkTheme,
                     onToggleTheme = viewModel::toggleTheme,
                     onOpenProfile = viewModel::openProfileModal,
-                    onBrandClick = { navigateTo(ExecutiveDestination.Testimonials.route) }
+                    onBrandClick = { navigateTo(ExecutiveDestination.Home.route) }
                 )
             },
             bottomBar = {
@@ -202,7 +205,7 @@ private fun ExecutiveAppScaffold(
                             tonalElevation = 0.dp,
                             windowInsets = WindowInsets.navigationBars
                         ) {
-                            ExecutiveDestination.all.forEach { destination ->
+                            ExecutiveDestination.entries.forEach { destination ->
                                 val selected = currentRoute == destination.route
                                 NavigationBarItem(
                                     selected = selected,
@@ -217,7 +220,8 @@ private fun ExecutiveAppScaffold(
                                         Text(
                                             text = stringResource(destination.labelRes),
                                             style = MaterialTheme.typography.labelSmall,
-                                            maxLines = 1
+                                            maxLines = 1,
+                                            softWrap = false
                                         )
                                     },
                                     colors = NavigationBarItemDefaults.colors(
@@ -247,7 +251,7 @@ private fun ExecutiveAppScaffold(
                             .fillMaxHeight()
                             .windowInsetsPadding(WindowInsets.navigationBars)
                     ) {
-                        ExecutiveDestination.all.forEach { destination ->
+                        ExecutiveDestination.entries.forEach { destination ->
                             val selected = currentRoute == destination.route
                             NavigationRailItem(
                                 selected = selected,
@@ -284,11 +288,41 @@ private fun ExecutiveAppScaffold(
                 ) {
                     NavHost(
                         navController = navController,
-                        startDestination = ExecutiveDestination.Testimonials.route,
+                        startDestination = ExecutiveDestination.Home.route,
                         modifier = Modifier
                             .fillMaxSize()
                             .widthIn(max = 1120.dp)
                     ) {
+                        composable(ExecutiveDestination.Home.route) {
+                            HomeScreen(
+                                onNavigateHome = { navigateTo(ExecutiveDestination.Home.route) },
+                                onNavigateToCareer = { navigateTo(ExecutiveDestination.Career.route) },
+                                onNavigateToExpertise = { navigateTo(ExecutiveDestination.Expertise.route) },
+                                onNavigateToTestimonials = { navigateTo(ExecutiveDestination.Testimonials.route) },
+                                onNavigateToConnect = { navigateTo(ExecutiveDestination.Connect.route) },
+                                onOpenProfile = viewModel::openProfileModal,
+                                onOpenTestimonialDetail = viewModel::openTestimonialDetail
+                            )
+                        }
+                        composable(ExecutiveDestination.Career.route) {
+                            CareerScreen(
+                                onOpenProfile = viewModel::openProfileModal,
+                                onNavigateHome = { navigateTo(ExecutiveDestination.Home.route) },
+                                onNavigateToCareer = { navigateTo(ExecutiveDestination.Career.route) },
+                                onNavigateToExpertise = { navigateTo(ExecutiveDestination.Expertise.route) },
+                                onNavigateToTestimonials = { navigateTo(ExecutiveDestination.Testimonials.route) },
+                                onNavigateToConnect = { navigateTo(ExecutiveDestination.Connect.route) }
+                            )
+                        }
+                        composable(ExecutiveDestination.Expertise.route) {
+                            ExpertiseScreen(
+                                onNavigateHome = { navigateTo(ExecutiveDestination.Home.route) },
+                                onNavigateToCareer = { navigateTo(ExecutiveDestination.Career.route) },
+                                onNavigateToExpertise = { navigateTo(ExecutiveDestination.Expertise.route) },
+                                onNavigateToTestimonials = { navigateTo(ExecutiveDestination.Testimonials.route) },
+                                onNavigateToConnect = { navigateTo(ExecutiveDestination.Connect.route) }
+                            )
+                        }
                         composable(ExecutiveDestination.Testimonials.route) {
                             TestimonialsScreen(
                                 uiState = uiState,
@@ -298,24 +332,20 @@ private fun ExecutiveAppScaffold(
                                 onResetFilters = viewModel::resetFilters,
                                 onToggleSaveTestimonial = viewModel::toggleSaved,
                                 onOpenTestimonialDetail = viewModel::openTestimonialDetail,
+                                onNavigateHome = { navigateTo(ExecutiveDestination.Home.route) },
                                 onNavigateToCareer = { navigateTo(ExecutiveDestination.Career.route) },
-                                onNavigateToConnect = { navigateTo(ExecutiveDestination.Connect.route) }
-                            )
-                        }
-                        composable(ExecutiveDestination.Career.route) {
-                            CareerScreen(
-                                onOpenProfile = viewModel::openProfileModal,
-                                onNavigateToConnect = { navigateTo(ExecutiveDestination.Connect.route) }
-                            )
-                        }
-                        composable(ExecutiveDestination.Expertise.route) {
-                            ExpertiseScreen(
+                                onNavigateToExpertise = { navigateTo(ExecutiveDestination.Expertise.route) },
                                 onNavigateToTestimonials = { navigateTo(ExecutiveDestination.Testimonials.route) },
                                 onNavigateToConnect = { navigateTo(ExecutiveDestination.Connect.route) }
                             )
                         }
                         composable(ExecutiveDestination.Connect.route) {
                             ConnectScreen(
+                                onNavigateHome = { navigateTo(ExecutiveDestination.Home.route) },
+                                onNavigateToCareer = { navigateTo(ExecutiveDestination.Career.route) },
+                                onNavigateToExpertise = { navigateTo(ExecutiveDestination.Expertise.route) },
+                                onNavigateToTestimonials = { navigateTo(ExecutiveDestination.Testimonials.route) },
+                                onNavigateToConnect = { navigateTo(ExecutiveDestination.Connect.route) },
                                 onShowSnackbar = { msg ->
                                     coroutineScope.launch {
                                         snackbarHostState.showSnackbar(msg)

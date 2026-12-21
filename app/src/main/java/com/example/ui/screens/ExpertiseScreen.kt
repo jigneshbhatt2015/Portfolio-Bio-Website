@@ -46,6 +46,9 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ExpertiseScreen(
+    onNavigateHome: () -> Unit,
+    onNavigateToCareer: () -> Unit,
+    onNavigateToExpertise: () -> Unit,
     onNavigateToTestimonials: () -> Unit,
     onNavigateToConnect: () -> Unit,
     modifier: Modifier = Modifier
@@ -347,6 +350,10 @@ fun ExpertiseScreen(
 
             item(key = "expertise_footer") {
                 ExecutiveFooter(
+                    onNavigateHome = onNavigateHome,
+                    onNavigateCareer = onNavigateToCareer,
+                    onNavigateExpertise = onNavigateToExpertise,
+                    onNavigateTestimonials = onNavigateToTestimonials,
                     onOpenInquiry = onNavigateToConnect,
                     onBackToTop = {
                         coroutineScope.launch { listState.animateScrollToItem(0) }

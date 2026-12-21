@@ -260,7 +260,11 @@ fun ExecutiveTopBar(
 fun ExecutiveFooter(
     onOpenInquiry: () -> Unit,
     onBackToTop: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onNavigateHome: (() -> Unit)? = null,
+    onNavigateCareer: (() -> Unit)? = null,
+    onNavigateExpertise: (() -> Unit)? = null,
+    onNavigateTestimonials: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
 
@@ -287,6 +291,81 @@ fun ExecutiveFooter(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+            }
+
+            if (onNavigateHome != null || onNavigateCareer != null ||
+                onNavigateExpertise != null || onNavigateTestimonials != null
+            ) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    if (onNavigateHome != null) {
+                        TextButton(
+                            onClick = onNavigateHome,
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                            modifier = Modifier.testTag("footer_nav_home")
+                        ) {
+                            Text(
+                                text = stringResource(R.string.nav_home),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
+                    if (onNavigateCareer != null) {
+                        TextButton(
+                            onClick = onNavigateCareer,
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                            modifier = Modifier.testTag("footer_nav_career")
+                        ) {
+                            Text(
+                                text = "About & Career",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
+                    if (onNavigateExpertise != null) {
+                        TextButton(
+                            onClick = onNavigateExpertise,
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                            modifier = Modifier.testTag("footer_nav_expertise")
+                        ) {
+                            Text(
+                                text = "Expertise & Impact",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
+                    if (onNavigateTestimonials != null) {
+                        TextButton(
+                            onClick = onNavigateTestimonials,
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                            modifier = Modifier.testTag("footer_nav_testimonials")
+                        ) {
+                            Text(
+                                text = stringResource(R.string.nav_testimonials_full),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
+                    TextButton(
+                        onClick = onOpenInquiry,
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                        modifier = Modifier.testTag("footer_nav_connect")
+                    ) {
+                        Text(
+                            text = "Insights & Connect",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
             }
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)

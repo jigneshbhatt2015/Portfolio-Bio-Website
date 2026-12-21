@@ -6,10 +6,20 @@
     <string name="footer_tagline">Transforming Complex Business Ambitions into Measurable Enterprise Outcomes.</string>
 
     <!-- Navigation -->
-    <string name="nav_testimonials">Testimonials</string>
+    <string name="nav_home">Home</string>
     <string name="nav_career">Career</string>
     <string name="nav_expertise">Impact</string>
+    <string name="nav_testimonials">Quotes</string>
     <string name="nav_connect">Connect</string>
+    <string name="nav_testimonials_full">Testimonials</string>
+
+    <!-- Home Hero -->
+    <string name="home_eyebrow">Technology Transformation Leader</string>
+    <string name="home_title">Transforming Complex Business Ambitions into Measurable Enterprise Outcomes.</string>
+    <string name="home_subtitle">15+ years leading $100M+ enterprise programs, $50M+ SaaS portfolios, and global delivery across APAC, ANZ, Middle East, and USCAN.</string>
+    <string name="home_explore_title">Explore Executive Portfolio</string>
+    <string name="home_featured_quote_label">Featured Endorsement</string>
+    <string name="home_read_all_testimonials">Read All 8 Endorsements</string>
 
     <!-- Testimonials Hero -->
     <string name="testimonials_eyebrow">Executive Endorsements</string>
